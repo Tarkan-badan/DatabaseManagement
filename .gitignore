@@ -36,3 +36,23 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Database credentials (never commit!) ###
+# Adjust the name to your actual config file
+src/main/resources/mongodb.properties
+src/test/resources/mongo.dbproperties
+
+### References docs from OLAT (not your code) ###
+docs/
+
+### LaTeX build files (class diagram) ###
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+### Windows ###
+Thumbs.db
