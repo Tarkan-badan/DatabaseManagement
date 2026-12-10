@@ -40,7 +40,7 @@ build/
 ### Database credentials (never commit!) ###
 # Adjust the name to your actual config file
 src/main/resources/mongodb.properties
-src/test/resources/mongo.dbproperties
+src/test/resources/mongodb.properties
 
 ### References docs from OLAT (not your code) ###
 docs/
