@@ -34,7 +34,7 @@ public class Speech_Impl implements Speech {
 
     /**
      * Creates a speech
-     * @param document MongoDB document of the speech
+     * @param document database document of the speech
      */
 
     public Speech_Impl(Document document) {
@@ -73,37 +73,66 @@ public class Speech_Impl implements Speech {
         return agendaItem;
     }
 
-
+    /**
+     *
+     * @return content of the speech
+     */
     @Override
     public String getText() {
         return text;
     }
 
+    /**
+     *
+     * @return speaker of the speech
+     */
     @Override
     public Speaker getSpeaker() {
         return speaker;
     }
 
+    /**
+     *
+     * @return wahl periode for the speech
+     */
     @Override
     public int getWP() {
         return wp;
     }
 
+    /**
+     *
+     * @return date of the speech
+     * @throws ParseException
+     */
     @Override
     public Date getDate() throws ParseException {
         return date;
     }
 
+    /**
+     *
+     * @return protocolID from the protocol the speech is in
+     */
     @Override
     public int getProtocolID() {
         return protocolID;
     }
 
+    /**
+     *
+     * @return id of the Speech
+     */
     @Override
     public String getID() {
         return id;
     }
 
+    /**
+     * Function to make sure we do not double entries
+     * @param other the object to be compared.
+     * @return id thats required
+     */
     @Override
     public int compareTo(@NotNull ParliamentObject other) {
         if (other instanceof Speech speech) {
@@ -122,6 +151,10 @@ public class Speech_Impl implements Speech {
         return Speaker_Impl.compareNullable(id, other.getID());
     }
 
+    /**
+     * Creates a JSON object from the given data of this object
+     * @return JSONObject of a speaker
+     */
     @Override
     public JSONObject toJSON() {
         JSONObject json = new JSONObject();
@@ -140,7 +173,6 @@ public class Speech_Impl implements Speech {
         }
         json.put("speaker", speakerJson);
 
-        json.put("text", Speaker_Impl.nullSafe(text));
         json.put("text", Speaker_Impl.nullSafe(text));
         return json;
     }
@@ -175,6 +207,8 @@ public class Speech_Impl implements Speech {
 
     /**
      * Reads a number and turns it to its respective int, long or double
+     * @param raw data not clear data type
+     * @return int from the raw data
      */
 
     private static int readInt(Object raw) {

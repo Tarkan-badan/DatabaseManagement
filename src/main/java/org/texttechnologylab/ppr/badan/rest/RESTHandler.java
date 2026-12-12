@@ -137,7 +137,7 @@ public class RESTHandler {
     }
 
     /**
-     * Returns a single speaker
+     *
      *
      * @param ctx the request context
      */
@@ -151,6 +151,11 @@ public class RESTHandler {
                     @OpenApiResponse(status = "200", description = "The speaker", content = @OpenApiContent(from = Speaker.class)),
                     @OpenApiResponse(status = "404", description = "No speaker with this ID")
             })
+
+    /**
+     * gets a Speaker through id
+     * @param ctx
+     */
     private void getSpeakerById(Context ctx) {
         String id = ctx.pathParam("id");
         List<Speaker> found = service.getSpeakers(new Document(), idFilter(Speaker_Impl.KEY_ID,id), new Document());
@@ -160,6 +165,10 @@ public class RESTHandler {
         sendJson(ctx, 200, found.get(0).toJSON());
     }
 
+    /**
+     * gets speech through a id
+     * @param ctx
+     */
     @OpenApi(
             path = "/speeches/{id}",
             methods = HttpMethod.GET,
@@ -180,6 +189,10 @@ public class RESTHandler {
         sendJson(ctx, 200, found.get(0).toJSON());
     }
 
+    /**
+     * gets speeches through the id
+     * @param ctx
+     */
     @OpenApi(
             path = "/speeches",
             methods = HttpMethod.GET,
@@ -294,24 +307,6 @@ public class RESTHandler {
     }
 
     /**
-     * Parses a date into the proper format yyyy-MM-dd
-     * @param text the parameter value, may be null
-     * @param name the parameter name, ised in the error
-     * @return the date
-     * @throws InvalidInputException
-     */
-    private static LocalDate parseDate(String text, String name){
-        if (!isPresent(text)) {
-            return null;
-        }
-        try {
-            return LocalDate.parse(text.trim());
-        } catch (DateTimeParseException e) {
-            throw new InvalidInputException("'" + name + "' must be a date in the following format yyyy-MM-dd,got'" + text + "'");
-        }
-    }
-
-    /**
      * Checks the content of a query
      * @param value
      * @return true if it has content
@@ -332,6 +327,12 @@ public class RESTHandler {
         ctx.result(body.toString());
     }
 
+    /**
+     * Error in case of an issue
+     * @param ctx
+     * @param status
+     * @param message
+     */
     private static void sendError(Context ctx, int status, String message) {
         JSONObject error = new JSONObject();
         error.put("status", status);

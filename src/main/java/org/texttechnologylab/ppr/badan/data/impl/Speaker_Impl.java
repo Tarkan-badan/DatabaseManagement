@@ -8,7 +8,6 @@ import org.texttechnologylab.data.ParliamentObject;
 import org.texttechnologylab.data.Speaker;
 import org.texttechnologylab.data.Speech;
 
-import java.sql.Time;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -38,6 +37,10 @@ public class Speaker_Impl implements Speaker {
     private final Set<Integer> periods;
     private List<Speech> speeches = new ArrayList<>();
 
+    /**
+     * Creates a member of the parliament.
+     * @param database document of the speaker
+     */
     public Speaker_Impl(Document document) {
         Object rawId = document.get(KEY_ID);
         if (rawId == null) {
@@ -76,21 +79,6 @@ public class Speaker_Impl implements Speaker {
 }
 
     /**
-     * Set the speech of this speaker. They are not stored in the speaker document,
-     * so they have to be loaded seperately and attached here
-     *
-     * @param speeches speeches held by this speaker
-     *
-     */
-    public void setSpeeches(List<Speech> speeches) {
-        if (speeches == null) {
-            this.speeches = new ArrayList<>();
-        } else {
-            this.speeches = speeches;
-        }
-    }
-
-    /**
      *
      * @return ID of the speaker
      */
@@ -107,46 +95,83 @@ public class Speaker_Impl implements Speaker {
         return name;
     }
 
+    /**
+     *
+     * @return Speakers first name
+     */
     @Override
     public String getFirstName() {
         return firstName;
     }
 
+    /**
+     *
+     * @return Speakers profession
+     */
     @Override
     public String getProfession() {
         return profession;
     }
 
+    /**
+     *
+     * @return Speakers birthday
+     */
     @Override
     public Date getBirthday() {
         return birthday;
     }
 
+    /**
+     *
+     * @return Speakers dateofdeath
+     */
     @Override
     public Date getDateofDeath() {
         return dateOfDeath;
     }
 
+    /**
+     *
+     * @return Speakers Academictitle
+     */
     @Override
     public String getAcademicTitle() {
         return academicTitle;
     }
 
+    /**
+     *
+     * @return Speakers Party
+     */
     @Override
     public String getParty() {
         return party;
     }
 
+    /**
+     *
+     * @return the periods are Speaker participated in
+     */
     @Override
     public Set<Integer> getPeriods() {
         return periods;
     }
 
+    /**
+     *
+     * @return the speeches a Speaker has done even if they are not a speaker
+     */
     @Override
     public List<Speech> getSpeeches() {
         return speeches;
     }
 
+    /**
+     * Function to make sure we do not double entries
+     * @param other the object to be compared.
+     * @return id thats required
+     */
     @Override
     public int compareTo(@NotNull ParliamentObject other) {
         if (other instanceof Speaker speaker) {
@@ -159,6 +184,10 @@ public class Speaker_Impl implements Speaker {
         return compareNullable(id,other.getID());
     }
 
+    /**
+     * Creates a JSON object from the given data of this object
+     * @return JSONObject of a speaker
+     */
     @Override
     public JSONObject toJSON() {
         JSONObject json = new JSONObject();
@@ -174,6 +203,10 @@ public class Speaker_Impl implements Speaker {
         return json;
     }
 
+    /**
+     *
+     * @retun a formatted String
+     */
     @Override
     public String toString() {
         String title = "";
