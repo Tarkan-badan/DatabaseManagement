@@ -1,0 +1,212 @@
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc} 
+\usepackage[utf8]{inputenc}
+
+\usepackage{fullpage}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage{tikz-uml}
+\usetikzlibrary{babel}
+
+\title{PPR Abgabe 4}
+\author{Tarkan Badan}
+\date{11.12.2026}
+
+
+\begin{document}
+\catcode`\_=12
+\maketitle
+\begin{adjustbox}{max width=\linewidth, max height= 0.95\textheight}
+\begin{tikzpicture}
+    \begin{umlpackage}[name = lib]{org.texttechnologylab.data (PPRUtilities)}
+
+        \umlinterface[x=21, y=0, name=ParliamentObject]{ParliamentObject}{}{
+            + getID() : String \\
+            + toJSON() : JSONObject\\
+            + compareTo(o : ParliamentObject) : int
+        }
+        
+        \umlinterface[x = 24, y = -5]{Speech}{}{
+            + getText() : String \\
+            + getDate() : Date \\
+            + getProtocolID() : int \\
+            + getWP() : int \\
+            + getSpeaker() : Speaker \\
+            }
+            \umlinterface[x=12 , y = -5]{Speaker}{}{
+            + getFirstName() : String \\
+            + getName() : String \\
+            +getParty() : String \\
+            + getAcademicTitle() : String \\
+            + getProfession() : String \\
+            + getBirthday() : Date \\
+            + getDateofDeath() : Date \\
+            + getPeriods() : Set<Integer> \\
+            + getSpeeches() :  List<Speech> \\
+            }
+            
+            \umlinterface[x =33.5, y= -5, name = ParliamentFactory]{ParliamentFactory}{}{
+            + getSpeaker(document : Document) : Speaker \\
+            + getSpeech(document : Document) : Speech
+            }
+            
+            \umlclass[x =33.5, y=4, name = ParliamentService]{ParliamentService}{}{
+                + ParliamentService(pFactory : ParliamentFactory) \\
+                + getSpeakers(bQuery : Bson, bFilter : Bson, bSort : Bson) : List<Speaker>\\
+                + getSpeaker(bsonList : List<Bson>) :List<Speech> \\
+                + getSpeeches(bQuery : Bson, bFilter : Bson, bSort : Bson) : List<Speech>\\
+                + getSpeeches(bsonList : List<Bson>) : List<Speech>
+            }
+    \end{umlpackage}
+
+    \begin{umlpackage}[name = javalin]{io.javalin}
+        \umlclass[x = -21, y=-26, name=Javalin]{Javalin}{}{}
+    \end{umlpackage}
+
+    \begin{umlpackage}[name=javalang]{java.lang}
+        \umlclass[x =-4.5, y=-48, name=RuntimeException]{RuntimeException}{}{}
+    \end{umlpackage}   
+
+    
+
+    
+
+    
+    \begin{umlpackage}[name = mycode]{org.texttechnology.ppr.badan}
+
+        \umlclass[x=-11, y=-14, name = Main]{Main}{}{
+            \umlstatic{+main(args : String[]) : void}\\
+            \umlstatic{- loadPort() : int} \\
+            \umlstatic{- smokeTest(service : ParliamentService) : void}
+        }
+        
+        \begin{umlpackage}[name=dataimpl]{data.impl}
+            \umlclass[x = 12, y =-26, name = SpeakerImpl]{Speaker_Impl}{
+            \umlstatic{+ KEY\_ID, KEY\_NAME, KEY\_FIRST\_NAME, \dots{} : String} \\
+            - id: String \\
+            - firstName: String \\
+            - name: String \\
+            - party: String \\
+            - profession: String \\
+            - academicTitle: String\\
+            - birthday: Date \\
+            - dateOfDeath : Date \\
+            - periods : Set<Integer> \\
+            }{
+            + Speaker\_Impl(document : Document) \\
+            + getID() : String\\
+            + getFirstName() : String\\
+            + getName() : String\\
+            + getParty() : String \\
+            + getAcademicTitle() : String\\
+            + getProfession() : String\\
+            + getBirthday() : Date\\
+            + getDateofDeath() : Date\\
+            + getPeriods() : Set<Integer>\\
+            + getSpeeches() : List<Speech>\\
+            + toJSON() : JSONObject\\
+            + toString() : String\\
+            + compareTo(o : ParliamentObject) : int \\
+            \umlstatic{- readPeriods(raw : Object) : Set<Integer>} \\
+            \umlstatic{\textasciitilde{} formatDate(date : Date) : String} \\
+            \umlstatic{\textasciitilde{} nullSafe(value : Object) : Object} \\
+            \umlstatic{\textasciitilde{} compareNullable(a : String, b : String) : int}
+            } 
+            
+            \umlclass[x =  24, y = -26, name = SpeechImpl]{Speech_Impl}{
+            \umlstatic{+ KEY\_ID, KEY\_SPEAKER\_ID, KEY\_TEXT, \dots{} : String} \\
+            - id: String \\
+            - speakerID: String \\
+            - text: String \\
+            - date: Date \\
+            - agendaItem: String \\
+            - protocolID: int \\
+            - wp: int \\
+            - speaker: Speaker \\
+            }{
+            + Speech\_Impl(document : Document) \\
+            + setSpeaker(speaker : Speaker) : void \\
+            + getSpeakerID() : String\\
+            + getAgendaItem() : String\\
+            + getID() : String \\
+            + getText() : String \\
+            + getWP() : int \\
+            + getDate() : Date \\
+            + getProtocolID() : int \\
+            + getSpeaker() : Speaker \\
+            + toJSON() : JSONObject \\
+            + toString() : String \\
+            + compareTo(o : ParliamentObject) : int \\
+            \umlstatic{- asString(raw : Object) : String}\\
+            \umlstatic{- readInt(raw : Object) : int}
+            }
+            
+            \umlclass[x = 33.5, y = -22, name = FactoryImpl]{ParliamentFactory_Impl}{}{
+            + getSpeaker(document : Document) : Speaker \\
+            + getSpeech(document : Document) : Speech  \\
+            }
+        \end{umlpackage}
+
+        \begin{umlpackage}{rest}
+            \umlclass[x=-4, y=-26, name=RESTHandler]{RESTHandler}{
+            \umlstatic{- DEFAULT\_LIMIT : int = 300} \\
+            \umlstatic{- MAX\_LIMIT : int = 1000} \\
+            - service: ParliamentService \\
+            - app: Javalin \\
+            }{
+            + RESTHandler (service: ParliamentService) \\
+            + start(port : int) : void \\
+            + stop() : void  \\
+            + getApp() : Javalin \\
+            - getSpeakers(ctx : Context) : void \\
+            - getSpeakerById(ctx : Context) : void \\
+            - getSpeeches(ctx : Context) : void \\
+            - getSpeechById(ctx : Context) : void \\
+            \umlstatic{- idFilter(field : String, rawId : String) : Bson}\\
+            \umlstatic{- combine(filters : List<Bson>) : Bson} \\
+            \umlstatic{- toJsonArray(objects : List<? extends ParliamentObject>, limit : int) : JSONArray }\\
+            \umlstatic{- parseInt(text : String, name : String) : int}\\
+            \umlstatic{- readLimit(ctx : Context) : int} \\
+            \umlstatic{- isPresent(value : String) : boolean} \\
+            \umlstatic{- sendJson(ctx : Context, status : int, body : Object) : void} \\
+            \umlstatic{- sendError(ctx : Context, status : int, message : String) : void} \\
+            }
+        \end{umlpackage}
+
+        \begin{umlpackage}[name = exception]{exception}
+            \umlclass[x= -9, y=-40, name = NotFoundException]{NotFoundException}{}{
+            + NotFoundException(message : String)
+            }
+            \umlclass[x = 0, y = -40, name = InvalidInputException]{InvalidInputException}{}{
+            + InvalidInputException(message : String)
+            }
+        \end{umlpackage}
+        
+        
+    
+        
+    \end{umlpackage}
+
+    \umlinherit{Speaker}{ParliamentObject}
+    \umlinherit{Speech}{ParliamentObject}
+
+    \umlimpl{Speaker\_Impl}{Speaker}
+    \umlimpl{Speech\_Impl}{Speech}
+    \umlimpl{ParliamentFactory_Impl}{ParliamentFactory}
+
+    \umlinherit{NotFoundException}{RuntimeException}
+    \umlinherit{InvalidInputException}{RuntimeException}
+
+    \umluniassoc[geometry=|-, arg2=-service, mult2=1, pos2=1.9]{RESTHandler}{ParliamentService}
+    \umluniassoc[arg2=-app, mult2=1, pos2=0.8]{RESTHandler}{Javalin}
+    \umluniassoc[arg2=-speaker, mult2=0..1, pos2=0.85]{Speech_Impl}{Speaker}
+
+    \umldep[stereo = use]{ParliamentService}{ParliamentFactory}
+    \umldep[stereo = create]{Main}{RESTHandler}
+    \umldep[stereo = throw]{RESTHandler}{NotFoundException}
+    \umldep[stereo = throw]{RESTHandler}{InvalidInputException}
+\end{tikzpicture}
+\end{adjustbox}
+
+\end{document}
