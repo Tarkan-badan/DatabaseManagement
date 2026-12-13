@@ -60,4 +60,6 @@ and 1000 is the limit
 3.) Date is translated in europe and berlin
 4.) unchecked exception for 404 400.
 5.) DateofDeath was taken over due to a misconception of the database too late
-6.) No shemata is being used for the OPEN API annotations
+6.) No shemata is being used for the OPEN API annotations this leads to...
+7.) OpenAPI uses automaticaly from the @OpenApi-Annotation generated. The shematas from Swagger are straight from the interface
+of the library and because of that show the getters of the interface not from my JSON-Key.

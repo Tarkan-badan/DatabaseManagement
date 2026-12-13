@@ -20,6 +20,10 @@ public class Main {
     private static final String APP_CONFIG = "/app.properties";
     private static final int DEFAULT_PORT = 7070;
 
+    /**
+     * class that starts the general application and  libraries
+     * @param args
+     */
     public static void main(String[] args) {
         ParliamentService service = new ParliamentService(new ParliamentFactory_Impl());
 
@@ -37,6 +41,10 @@ public class Main {
         System.out.println("Swagger UI:   http://localhost:" + port + "/swagger");
     }
 
+    /**
+     * Simple tests for the current implementation
+     * @param service
+     */
     static void smokeTest(ParliamentService service) {
         List<Speaker> speakers = service.getSpeakers(new Document(), new Document(), new Document());
         System.out.println("Speaker loaded:" + speakers.size());
