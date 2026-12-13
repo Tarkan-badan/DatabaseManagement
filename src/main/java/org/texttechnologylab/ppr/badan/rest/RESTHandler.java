@@ -260,7 +260,9 @@ public class RESTHandler {
     /**
      * Converts Speaker or speeches into a JSON array,
      *
-     * @param
+     * @param objects the speaker or speeches
+     * @param limit number of entries maximum
+     * @return JSON array
      */
     private static JSONArray toJsonArray(List<? extends ParliamentObject> objects, int limit) {
         JSONArray array = new JSONArray();

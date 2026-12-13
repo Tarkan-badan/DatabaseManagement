@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.texttechnologylab.ppr.badan</groupId>
-    <artifactId>Uebung4</artifactId>
+    <artifactId>Uebung4PPRTarkan</artifactId>
     <version>1.0</version>
     <description>REST API for speeches and members of the German Bundestag</description>
 

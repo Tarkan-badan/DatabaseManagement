@@ -39,7 +39,7 @@ public class Speaker_Impl implements Speaker {
 
     /**
      * Creates a member of the parliament.
-     * @param database document of the speaker
+     * @param document database document of the speaker
      */
     public Speaker_Impl(Document document) {
         Object rawId = document.get(KEY_ID);
@@ -205,7 +205,7 @@ public class Speaker_Impl implements Speaker {
 
     /**
      *
-     * @retun a formatted String
+     * @return a formatted String
      */
     @Override
     public String toString() {
