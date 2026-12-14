@@ -1,4 +1,4 @@
-# Uebung4 Tarkan Badan
+# Open Api and Swagger UI
 
 Like any other exercise its current usage is limited through the UNI VPN.
 
